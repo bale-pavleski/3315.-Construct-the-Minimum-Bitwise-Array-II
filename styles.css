@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+.page-title {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.4;
+}
+
+.page-title .title-number {
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+.page-title .title-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: #00d9ff;
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.binary-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.clear-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 100, 100, 0.2);
+    border-color: rgba(255, 100, 100, 0.4);
+    color: #ff6b6b;
+}
+
+.binary-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    color: #a0a0a0;
+    font-weight: 400;
+}
+
+.section-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.number-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.number-display input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 1.5rem;
+    color: #fff;
+    text-align: center;
+    width: 120px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.number-display input:focus {
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.number-display input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem;
+}
+
+.decimal-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00d9ff;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.bits-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.bit-square {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.bit-square::after {
+    content: attr(data-position);
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Static bits styling */
+.binary-section:not(.interactive):not(.fixed):not(.or-result) .bit-square {
+    background: rgba(100, 100, 100, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #888;
+}
+
+.binary-section:not(.interactive):not(.fixed):not(.or-result) .bit-square.one {
+    background: rgba(0, 217, 255, 0.2);
+    border-color: rgba(0, 217, 255, 0.5);
+    color: #00d9ff;
+}
+
+/* Base bit styling for all sections */
+.bit-square {
+    background: rgba(100, 100, 100, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #888;
+}
+
+.bit-square.one {
+    background: rgba(0, 217, 255, 0.2);
+    border-color: rgba(0, 217, 255, 0.5);
+    color: #00d9ff;
+}
+
+/* Interactive bits - same colors but clickable */
+.interactive .bit-square {
+    cursor: pointer;
+}
+
+.interactive .bit-square:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.interactive .bit-square.one:hover {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+/* X | (X + 1) section styling */
+.or-result {
+    transition: all 0.3s ease;
+}
+
+.or-result.match {
+    border-color: rgba(100, 255, 100, 0.5);
+    background: rgba(100, 255, 100, 0.1);
+}
+
+.or-result.no-match {
+    border-color: rgba(255, 100, 100, 0.5);
+    background: rgba(255, 100, 100, 0.1);
+}
+
+.or-result .decimal-value {
+    color: #00d9ff;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.or-result.match .decimal-value {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.or-result.no-match .decimal-value {
+    color: #ff6b6b;
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.hint {
+    text-align: center;
+    margin-top: 25px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .section-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .bits-container {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .bit-square {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .bits-container {
+        gap: 5px;
+    }
+    
+    .decimal-value {
+        font-size: 2rem;
+    }
+}
